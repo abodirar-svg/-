@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>درجة</title>
+<style>
+:root{--bg:#f7f5ef;--cd:#fff;--tx:#1d2a24;--mu:#66756d;--pr:#0f6b4f;--ok:#1b8a4a;--bad:#c0392b;--bd:#e3dfd2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--cd:#1b2420;--tx:#eef3ef;--mu:#9fb0a6;--pr:#3dbb8d;--ok:#4cc77f;--bad:#ff7b6b;--bd:#2c3a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--cd:#1b2420;--tx:#eef3ef;--mu:#9fb0a6;--pr:#3dbb8d;--ok:#4cc77f;--bad:#ff7b6b;--bd:#2c3a33;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 -apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif;padding-bottom:84px}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:24px;margin:6px 0}h2{font-size:19px;margin:16px 0 8px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;font:inherit;color:inherit;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:13px;margin:8px 0}
+.row b{flex:1}.mu{color:var(--mu);font-size:14px}
+.btn{font:inherit;background:var(--pr);color:#fff;border:0;border-radius:14px;padding:12px 18px;margin:6px 4px 6px 0}
+.btn.o{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}
+.q{font-family:"Amiri","Geeza Pro","Traditional Arabic",serif;font-size:30px;line-height:2.1;text-align:center}
+.w.ok{color:var(--ok)}.w.x{color:var(--bad);text-decoration:underline}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:transparent;border:1px solid var(--bd);border-radius:12px;padding:10px;margin:6px 0}
+.opt.s{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 14%,transparent)}
+.opt.g{border-color:var(--ok)}.opt.r{border-color:var(--bad)}
+textarea{width:100%;font:inherit;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;font:inherit;font-size:14px;background:none;border:0;color:var(--mu);padding:6px}nav button.on{color:var(--pr);font-weight:700}
+.dots{display:flex;gap:6px;justify-content:space-between}.dots div{flex:1;text-align:center;font-size:12px;color:var(--mu)}.dots span{display:block;height:34px;border-radius:9px;background:var(--bd);margin-bottom:3px;line-height:34px;color:#fff}.dots span.f{background:var(--pr)}
+</style></head><body><main id="m"></main>
+<nav><button data-t="today" onclick="go('today')">🏠 اليوم</button><button data-t="tracks" onclick="go('tracks')">📚 المسارات</button><button data-t="prog" onclick="go('prog')">📈 تقدمي</button></nav>
+<script>
+const $=s=>document.querySelector(s);
+const TR={quran:['القرآن','📖',20],sharia:['العلوم الشرعية','🕌',10],business:['إدارة الأعمال','💼',10],ai:['الذكاء الاصطناعي','🤖',10],english:['الإنجليزية','🗣️',10]};
+const SUR=[
+{n:'الفاتحة',a:['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','الرَّحْمَٰنِ الرَّحِيمِ','مَالِكِ يَوْمِ الدِّينِ','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ']},
+{n:'الإخلاص',a:['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ']},
+{n:'الفلق',a:['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','مِنْ شَرِّ مَا خَلَقَ','وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ','وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ','وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ']},
+{n:'الناس',a:['قُلْ أَعُوذُ بِرَبِّ النَّاسِ','مَلِكِ النَّاسِ','إِلَٰهِ النَّاسِ','مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ','الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','مِنَ الْجِنَّةِ وَالنَّاسِ']},
+{n:'العصر',a:['وَالْعَصْرِ','إِنَّ الْإِنسَانَ لَفِي خُسْرٍ','إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ']},
+{n:'الكوثر',a:['إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','فَصَلِّ لِرَبِّكَ وَانْحَرْ','إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ']}];
+const C={
+sharia:[{t:'أركان الإسلام والإيمان',c:['أركان الإسلام خمسة: الشهادتان، الصلاة، الزكاة، صوم رمضان، حج البيت.','أركان الإيمان ستة: الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.','الإحسان: أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك.'],q:[['كم عدد أركان الإيمان؟',['4','5','6'],2],['ما ثاني أركان الإسلام؟',['الزكاة','الصلاة','الصوم'],1]]},
+{t:'الوضوء والصلاة',c:['فروض الوضوء في آية المائدة: غسل الوجه، واليدين إلى المرفقين، ومسح الرأس، وغسل الرجلين إلى الكعبين، مع النية.','الصلوات الخمس: الفجر ركعتان، الظهر 4، العصر 4، المغرب 3، العشاء 4.'],q:[['في أي سورة آية الوضوء؟',['البقرة','المائدة','النور'],1],['كم ركعات المغرب؟',['2','3','4'],1]]}],
+business:[{t:'أساسيات الإدارة',c:['وظائف الإدارة الأربع: التخطيط، التنظيم، القيادة، الرقابة.','تحليل SWOT: نقاط القوة، الضعف، الفرص، التهديدات.','الربح = الإيرادات − التكاليف.'],a:'طبّق: اكتب SWOT لإحدى شركاتك في أربعة أسطر.',q:[['الربح يساوي؟',['الإيرادات − التكاليف','الإيرادات + التكاليف','التكاليف − الإيرادات'],0],['حرف O في SWOT يعني؟',['فرص','عمليات','أهداف'],0]]},
+{t:'الأرقام والتدفق النقدي',c:['هامش الربح = الربح ÷ الإيرادات. يقيس كم تبقّى لك من كل ريال تبيعه.','التدفق النقدي هو النقد الداخل والخارج فعليًا. قد تربح على الورق وتتعثر لعدم وجود سيولة.','KPI مؤشر أداء رقمي واحد تتابعه كل أسبوع لكل شركة.'],a:'طبّق: اختر مؤشرًا واحدًا لكل شركة وتابعه أسبوعًا.',q:[['هامش الربح يُحسب بقسمة الربح على؟',['التكاليف','الإيرادات','الأصول'],1],['ما أخطر ما يوقف الشركة الرابحة؟',['نقص السيولة','كثرة العملاء','ارتفاع المبيعات'],0]]}],
+ai:[{t:'أساسيات الذكاء الاصطناعي',c:['النموذج اللغوي يتنبأ بالكلمة المناسبة التالية اعتمادًا على ما تعلّمه، وقد يخطئ بثقة.','البرومبت الجيد = دور + مهمة + سياق + شكل المخرجات المطلوب.','تحقّق دائمًا من الأرقام والمعلومات المهمة قبل الاعتماد عليها.'],a:'جرّب: اطلب ملخصًا لمشكلة في شركتك بصيغة الأربعة عناصر.',q:[['عناصر البرومبت الجيد تبدأ بـ؟',['دور ومهمة وسياق وشكل','سؤال قصير فقط','كلمات مفتاحية'],0],['هل نثق بالإجابة دون تحقق؟',['نعم','لا، نتحقق في المهم','أحيانًا بلا سبب'],1]]},
+{t:'الأتمتة العملية',c:['حدّد مهمة متكررة تأخذ منك وقتًا، مثل التقرير الأسبوعي أو الرد على الاستفسارات.','اكتب خطواتها، ثم اجعلها قالب برومبت ثابتًا تعيد استخدامه.','ابدأ صغيرًا، وقِس الوقت الموفَّر قبل أن توسّع.'],a:'طبّق: اكتب قالب برومبت لتقرير أسبوعي لإحدى شركاتك.',q:[['أول خطوة في الأتمتة؟',['شراء أداة','تحديد مهمة متكررة','تعلم البرمجة'],1],['القالب الثابت يفيد في؟',['إعادة الاستخدام','تعقيد العمل','زيادة الأخطاء'],0]]}],
+english:[{t:'التحية والتعارف',c:['Hello, how are you?|مرحبًا، كيف حالك؟','Nice to meet you|تشرفت بلقائك','Thank you very much|شكرًا جزيلًا','I would like some water|أريد بعض الماء'],q:[['معنى Thank you؟',['من فضلك','شكرًا','آسف'],1],['Nice to meet you تُقال عند؟',['الوداع','التعرف على شخص جديد','الشراء'],1]]},
+{t:'مواقف يومية',c:['Where is the bathroom?|أين دورة المياه؟','How much does this cost?|كم سعر هذا؟','Can you help me?|هل تستطيع مساعدتي؟',"I don't understand|لا أفهم"],q:[['How much does this cost؟',['كم السعر؟','أين المكان؟','ما اسمك؟'],0],["قل للمتحدث «لا أفهم»:",["I don't understand",'Thank you','Nice to meet you'],0]]}]};
+let S={};try{S=JSON.parse(localStorage.getItem('daraja')||'{}')||{}}catch(e){}
+S.xp=S.xp||0;S.pass=S.pass||{};S.q=S.q||{};S.day=S.day||{};S.days=S.days||[];
+const save=()=>{try{localStorage.setItem('daraja',JSON.stringify(S))}catch(e){}};
+const dn=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const mark=t=>{const d=dn();(S.day[d]=S.day[d]||{})[t]=1;if(!S.days.includes(d))S.days.push(d);save()};
+const streak=()=>{let d=dn(),n=0;if(!S.days.includes(d))d--;while(S.days.includes(d)){n++;d--}return n};
+const nz=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064A\s]/g,'').trim();
+const lev=(a,b)=>{const p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let l=p[0];p[0]=i;for(let j=1;j<=b.length;j++){const t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,l+(a[i-1]===b[j-1]?0:1));l=t}}return p[b.length]};
+function grade(target,heard){const h=nz(heard).split(/\s+/).filter(Boolean);let p=0;return nz(target).split(/\s+/).map(w=>{for(let j=p;j<Math.min(h.length,p+4);j++){if(lev(w,h[j])<=(w.length>4?1:0)){p=j+1;return 1}}return 0})}
+let V={v:'today',tab:'today'},rec=null;
+const go=(v,x={})=>{if(rec){try{rec.stop()}catch(e){}rec=null}V={...V,...x,v};if(['today','tracks','prog'].includes(v))V.tab=v;render()};
+const bar=p=>`<div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>`;
+const due=()=>{const r=[],d=dn();SUR.forEach((s,si)=>s.a.forEach((_,ai)=>{const q=S.q[si+':'+ai];if(q&&q.d<=d)r.push([si,ai])}));return r};
+function render(){const m=$('#m');({today:vToday,tracks:vTracks,prog:vProg,track:vTrack,level:vLevel,quran:vQuran,surah:vSurah,ayah:vAyah})[V.v](m);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));scrollTo(0,0)}
+function vToday(m){const t=S.day[dn()]||{},n=Object.keys(t).length,r=due();
+m.innerHTML=`<h1>السلام عليكم 👋</h1><div class="mu">🔥 ${streak()} يوم متتالٍ · ⭐ ${S.xp} نقطة</div><div class="c"><b>خطة اليوم · ساعة</b><div style="margin:8px 0">${bar(n/5)}</div><span class="mu">أنجزت ${n} من 5</span></div>
+${r.length?`<button class="row" onclick="go('ayah',{si:${r[0][0]},ai:${r[0][1]}})"><span>🔁</span><b>مراجعة الحفظ (${r.length} آيات مستحقة)</b></button>`:''}
+${Object.entries(TR).map(([k,v])=>`<button class="row" onclick="go('${k==='quran'?'quran':'track'}',{t:'${k}'})"><span>${v[1]}</span><b>${v[0]}<div class="mu">${v[2]} دقيقة</div></b><span>${t[k]?'✅':'◻️'}</span></button>`).join('')}`}
+function vTracks(m){m.innerHTML='<h1>المسارات</h1>'+Object.entries(TR).map(([k,v])=>{const L=C[k],p=k==='quran'?SUR.filter((s,i)=>s.a.every((_,j)=>(S.q[i+':'+j]||{}).b>=3)).length/SUR.length:(S.pass[k]||0)/L.length;return`<button class="row" onclick="go('${k==='quran'?'quran':'track'}',{t:'${k}'})"><span>${v[1]}</span><b>${v[0]}<div style="margin-top:6px">${bar(p)}</div></b></button>`}).join('')}
+function vTrack(m){const k=V.t,L=C[k],ps=S.pass[k]||0;m.innerHTML=`<button class="btn o" onclick="go('tracks')">← رجوع</button><h1>${TR[k][1]} ${TR[k][0]}</h1>`+L.map((l,i)=>`<button class="row" ${i>ps?'disabled style="opacity:.5"':`onclick="go('level',{l:${i}})"`}><span>${i<ps?'✅':i>ps?'🔒':'▶️'}</span><b>المستوى ${i+1}: ${l.t}</b></button>`).join('')+'<p class="mu">تُفتح المستويات تدريجيًا بعد اجتياز اختبار كل مستوى.</p>'}
+let A=[];
+function vLevel(m){const k=V.t,l=C[k][V.l];A=[];m.innerHTML=`<button class="btn o" onclick="go('track')">← رجوع</button><h1>${l.t}</h1>`+l.c.map(c=>{const[a,b]=c.split('|');return b?`<div class="c"><div dir="ltr" style="font-size:20px">${a}</div><div class="mu">${b}</div><button class="btn o" onclick="say('${a.replace(/'/g,"\\'")}')">🔊 استمع</button> <button class="btn o" id="mic${l.c.indexOf(c)}" onclick="enMic(this,'${a.replace(/'/g,"\\'")}')">🎙 انطق</button><div class="mu" id="o${l.c.indexOf(c)}"></div></div>`:`<div class="c">${a}</div>`}).join('')+(l.a?`<div class="c" style="border-color:var(--pr)">${l.a}</div>`:'')+'<h2>اختبر نفسك</h2>'+l.q.map((q,i)=>`<div class="c"><b>${q[0]}</b>${q[1].map((o,j)=>`<button class="opt" id="q${i}_${j}" onclick="pick(${i},${j})">${o}</button>`).join('')}</div>`).join('')+'<button class="btn" onclick="check()">تحقق</button><div id="res"></div>'}
+const pick=(i,j)=>{A[i]=j;C[V.t][V.l].q[i][1].forEach((_,x)=>$('#q'+i+'_'+x).classList.toggle('s',x===j))};
+function check(){const l=C[V.t][V.l];let ok=0;l.q.forEach((q,i)=>{q[1].forEach((_,j)=>{const b=$('#q'+i+'_'+j);b.classList.remove('g','r');if(j===q[2])b.classList.add('g');else if(A[i]===j)b.classList.add('r')});if(A[i]===q[2])ok++});
+const all=ok===l.q.length;$('#res').innerHTML=`<div class="c"><b>${ok} من ${l.q.length}</b> ${all?'🎉 أحسنت، فُتح المستوى التالي':'— راجع الدروس وأعد المحاولة'}</div>`;
+if(all){if((S.pass[V.t]||0)<=V.l){S.pass[V.t]=V.l+1;S.xp+=30}mark(V.t);save()}}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const ERR='الميكروفون أو الإملاء غير مفعّل. من الإعدادات > Safari > الميكروفون اسمح للموقع، ومن الإعدادات > عام > لوحة المفاتيح فعّل «تمكين الإملاء». وإن فتحت الصفحة من داخل تطبيق فافتحها في Safari.';
+function mic(btn,lang,out,done){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){out.textContent='هذا المتصفح لا يدعم التعرف الصوتي، افتح الصفحة في Safari أو اكتب ما قرأت في الخانة.';return}
+if(rec){rec.stop();return}rec=new R();rec.lang=lang;rec.continuous=true;rec.interimResults=false;let t='';const lb=btn.textContent;btn.textContent='⏹ إيقاف';out.textContent='أستمع... اضغط إيقاف عند الانتهاء';
+rec.onresult=e=>{t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' '};
+rec.onerror=e=>{out.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed')?ERR:e.error==='no-speech'?'لم أسمع صوتًا، حاول مرة أخرى':'تعذّر التسجيل ('+e.error+')'};
+rec.onend=()=>{rec=null;btn.textContent=lb;if(t.trim()){out.textContent='سمعتُ: '+t;done(t)}};try{rec.start()}catch(e){rec=null;btn.textContent=lb;out.textContent=ERR}}
+function enMic(b,p){const i=b.id.slice(3);mic(b,'en-US',$('#o'+i),t=>{const a=p.toLowerCase().replace(/[^a-z\s']/g,'').split(/\s+/),h=t.toLowerCase().replace(/[^a-z\s']/g,'').split(/\s+/);const ok=a.filter(w=>h.includes(w)).length;$('#o'+i).textContent=`سمعتُ: ${t} — ${Math.round(ok/a.length*100)}%`;S.xp+=2;mark('english')})}
+function vQuran(m){const r=due();m.innerHTML=`<button class="btn o" onclick="go('tracks')">← رجوع</button><h1>📖 حفظ القرآن</h1><p class="mu">اقرأ آية، أخفِ النص، ثم سمّعها بالصوت. تعود الآيات للمراجعة تلقائيًا بعد 1 ثم 3 ثم 7 ثم 14 ثم 30 يومًا.</p>${r.length?`<button class="btn" onclick="go('ayah',{si:${r[0][0]},ai:${r[0][1]}})">🔁 راجع ${r.length} آيات الآن</button>`:''}`+SUR.map((s,i)=>{const k=s.a.filter((_,j)=>S.q[i+':'+j]).length;return`<button class="row" onclick="go('surah',{si:${i}})"><b>${s.n}<div style="margin-top:6px">${bar(k/s.a.length)}</div></b><span class="mu">${k}/${s.a.length}</span></button>`}).join('')}
+function vSurah(m){const s=SUR[V.si];m.innerHTML=`<button class="btn o" onclick="go('quran')">← رجوع</button><h1>سورة ${s.n}</h1><button class="btn" onclick="go('ayah',{ai:-1})">🎙 سمّع السورة كاملة</button>`+s.a.map((a,j)=>{const q=S.q[V.si+':'+j];return`<button class="row" onclick="go('ayah',{ai:${j}})"><span>${j+1}</span><b style="font-family:serif;font-size:20px">${a}</b><span>${q?'⭐'.repeat(Math.min(q.b,3)):''}</span></button>`}).join('')}
+function vAyah(m){const s=SUR[V.si],all=V.ai<0,txt=all?s.a.join(' '):s.a[V.ai];V.hide=V.hide||false;
+const shown=V.hide?txt.split(' ').map((w,i)=>i<1?w:'＿＿').join(' '):txt;
+m.innerHTML=`<button class="btn o" onclick="go('surah')">← رجوع</button><h2>${s.n} ${all?'· كاملة':'· آية '+(V.ai+1)}</h2><div class="c"><div class="q" id="t">${shown}</div></div>
+<button class="btn o" onclick="V.hide=!V.hide;render()">${V.hide?'👁 أظهر النص':'🙈 أخفِ النص'}</button> <button class="btn" id="mb">🎙 سمّع</button><div class="mu" id="o" style="margin:8px 0"></div><div id="r"></div>
+<details open><summary class="mu">🎤 الطريقة المضمونة: اضغط داخل الخانة، ثم زر الميكروفون في لوحة مفاتيح الآيفون وسمّع (والكيبورد على العربية)، ثم اضغط «قيّم»</summary><textarea id="ta" rows="3" dir="rtl"></textarea><button class="btn o" onclick="fin($('#ta').value)">قيّم</button></details>
+${all?'':`<div style="margin-top:10px">${V.ai>0?`<button class="btn o" onclick="go('ayah',{ai:${V.ai-1}})">→ السابقة</button>`:''}${V.ai<s.a.length-1?`<button class="btn o" onclick="go('ayah',{ai:${V.ai+1}})">التالية ←</button>`:''}</div>`}`;
+$('#mb').onclick=function(){mic(this,'ar-SA',$('#o'),fin)};
+window.fin=h=>{const g=grade(txt,h),w=txt.split(' '),p=Math.round(g.reduce((a,b)=>a+b,0)/g.length*100);
+$('#t').innerHTML=w.map((x,i)=>`<span class="w ${g[i]?'ok':'x'}">${x}</span>`).join(' ');
+$('#r').innerHTML=`<div class="c"><b>${p}%</b> ${p>=80?'🎉 ممتاز، ثبت الحفظ':p>=50?'قريب، أعد وركّز على الكلمات الحمراء':'راجع الآية وأعد المحاولة'}<div class="mu">هذا فحص تقريبي للكلمات، وأحكام التجويد يصححها الشيخ.</div></div>`;
+(all?s.a.map((_,j)=>j):[V.ai]).forEach(j=>{const k=V.si+':'+j,q=S.q[k]||{b:0};q.b=p>=80?Math.min(5,q.b+1):1;q.d=dn()+[0,1,3,7,14,30][q.b];S.q[k]=q});S.xp+=p>=80?10:2;mark('quran');save()}}
+function vProg(m){const last=[...Array(7)].map((_,i)=>dn()-6+i),cnt=last.map(d=>Object.keys(S.day[d]||{}).length);
+const wk=Object.keys(TR).map(k=>[k,last.filter(d=>(S.day[d]||{})[k]).length]).sort((a,b)=>a[1]-b[1]);
+m.innerHTML=`<h1>تقدمي</h1><div class="c">🔥 ${streak()} يوم متتالٍ · ⭐ ${S.xp} نقطة · 📅 ${S.days.length} يومًا نشطًا</div><div class="c"><b>آخر 7 أيام</b><div class="dots" style="margin-top:8px">${cnt.map(n=>`<div><span class="${n?'f':''}">${n||''}</span></div>`).join('')}</div></div>
+<div class="c"><b>ملخص الأسبوع</b><p>الأكثر التزامًا: ${TR[wk[4][0]][0]} (${wk[4][1]} أيام).<br>يحتاج اهتمامًا: ${TR[wk[0][0]][1]} ${TR[wk[0][0]][0]} (${wk[0][1]} أيام).</p></div>`}
+render();
+</script></body></html>
